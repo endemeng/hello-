@@ -1,0 +1,138 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+    <head>
+        <meta charset="UTF-8">
+        <title>非遗舞狮</title>
+        <link href="css/wushi.css" rel="stylesheet" type="text/css">
+    </head>
+        <body>
+            <div class="slider">
+                <div class="slider-wrap" id="wrap">
+                    <img src="img\image1.png" alt="图1">
+                    <img src="img\fengmian2.jpg" alt="图2">
+                    <img src="img\fengmian3.jpg" alt="图3">
+                </div>
+                <button class="slider-btn prev" onclick="prev()">←</button>
+                <button class="slider-btn next" onclick="next()">→</button>
+                <div class="dot-box" id="dots"></div>
+            </div>
+
+            <script>
+                const wrap = document.getElementById('wrap');
+                const dotsBox = document.getElementById('dots');
+                let index = 0;
+                const imgNum = 3;
+                let timer;
+
+                for(let i=0;i<imgNum;i++){
+                const d = document.createElement('div');
+                d.className = 'dot';
+                if(i===0) d.classList.add('active');
+                d.onclick = ()=> go(i);
+                dotsBox.appendChild(d);
+                }
+                const dots = document.querySelectorAll('.dot');
+
+                function go(n){
+                index = n;
+                wrap.style.transform = `translateX(-${index * 100 / imgNum}%)`;
+                dots.forEach(d=>d.classList.remove('active'));
+                dots[index].classList.add('active');
+                }
+                function next(){
+                index = (index +1) % imgNum;
+                go(index);
+                }
+                function prev(){
+                index = (index -1 + imgNum) % imgNum;
+                go(index);
+                }
+                function autoPlay(){
+                timer = setInterval(next, 3000);
+                }
+                autoPlay();
+                document.querySelector('.slider').onmouseenter = ()=> clearInterval(timer);
+                document.querySelector('.slider').onmouseleave = ()=> autoPlay();
+            </script>
+
+            <main style="text-align: center;">
+
+                <form action="#" method="get">
+                    <input type="text" name="search" placeholder="请输入搜索内容">
+                    <button type="submit">搜索</button>
+                </form>
+
+                <div>
+                    <nav aria-label="主导航">
+                        <a href="index.html">首页</a>
+                        <a href="nanshi.html">南狮</a> 
+                        <a href="beishi.html">北狮</a>
+                    </nav>
+                </div>
+                <div style="background-color: aliceblue; width: 100%; display: flex; gap: 10px;">
+                    <div id="content">
+                        </p>
+                        <table border="1" cellpadding="8" cellspacing="0" style="width:85%;border-collapse:collapse;">
+                        <thead>
+                            <tr style="background:#f4f4f4;">
+                            <th>分类</th>
+                            <th>细则</th>
+                            </tr>
+                        </thead>
+                            <tbody>
+                                <tr>
+                                <td>赛事规则</td>
+                                <td>
+                                    1. 参赛队伍以团队形式参赛，每队 2-6 人（狮头、狮尾、锣鼓伴奏人员均计入队伍）<br>
+                                    2. 参赛人员需着装整齐，精神饱满，展现良好的团队风貌<br>
+                                    3. 比赛过程中禁止危险动作、恶意拖延、违规打闹，一经发现视情节扣分或取消成绩<br>
+                                    4. 参赛队伍需按时到场，否则视为放弃比赛
+                                </td>
+                                </tr>
+                                <tr>
+                                <td>比赛内容与时长</td>
+                                <td>
+                                    1. 比赛内容：传统南狮、北狮套路均可，内容不限，鼓励原创编排<br>
+                                    2. 表演时长 3-6 分钟，超十秒以上扣总分<br>
+                                    3. 队伍可自备音乐、传统锣鼓伴奏，无伴奏也可正常参赛
+                                </td>
+                                </tr>
+                                <tr>
+                                <td>评分标准(总分100)</td>
+                                    <td>
+                                        动作技术(40 分)：步法稳健、动作规范、节奏统一；狮形生动、神态逼真，起伏、跳跃、翻身流畅自然；难度动作完成质量高，无明显失误、卡顿、落地不稳<br><br>
+                                        套路编排(30 分)：整体结构完整、顺序清晰、衔接自然；内容丰富，有起势、行进、采青、收势完整流程；主题鲜明，有传统舞狮韵味，富有观赏性<br><br>
+                                        团队配合(20 分)：狮头、狮尾配合默契，动作高度同步；全队节奏统一，整齐度高，无脱节、乱拍现象<br><br>
+                                        精神风貌与纪律(10 分)：服装统一、仪态端正、气势积极向上；全程遵守比赛秩序，无违规、无超时、无态度散漫情况
+                                    </td>
+                                </tr>
+                                <tr>
+                                <td>扣分规则</td>
+                                    <td>
+                                        动作失误、摔倒、停顿：每次扣 2-5 分<br>
+                                        表演超时、提前结束：扣 3-8 分<br>
+                                        队形混乱、配合生疏：酌情扣分<br>
+                                        出现危险动作、打闹、不服从裁判：直接取消比赛资格
+                                    </td>
+                                </tr>
+                                <tr>
+                                    <td>奖项设置</td>
+                                    <td>根据最终总分排名，评选一等奖、二等奖、三等奖及优秀奖若干，颁发证书及荣誉表彰</td>
+                                </tr>
+                                <tr>
+                                <td>比赛原则</td>
+                                    <td>
+                                        1. 裁判评分独立公正，最终成绩不可私自更改<br>
+                                        2. 所有队伍尊重裁判、尊重对手、尊重舞台<br>
+                                        3. 比赛以交流学习、传承传统文化为主要目的，重在参与
+                                    </td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+                    <div>
+                    </div>
+                </div>
+            </main>
+        </body>
+</html>

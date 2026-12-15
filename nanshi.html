@@ -1,0 +1,102 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+    <head>
+        <meta charset="UTF-8">
+        <title>非遗舞狮</title>
+        <link href="css/wushi.css" rel="stylesheet" type="text/css">
+    </head>
+        <body>
+            <div class="slider">
+                <div class="slider-wrap" id="wrap">
+                    <img src="img\image1.png" alt="图1">
+                    <img src="img\fengmian2.jpg" alt="图2">
+                    <img src="img\fengmian3.jpg" alt="图3">
+                </div>
+                <button class="slider-btn prev" onclick="prev()">←</button>
+                <button class="slider-btn next" onclick="next()">→</button>
+                <div class="dot-box" id="dots"></div>
+            </div>
+
+            <script>
+                const wrap = document.getElementById('wrap');
+                const dotsBox = document.getElementById('dots');
+                let index = 0;
+                const imgNum = 3;
+                let timer;
+
+                for(let i=0;i<imgNum;i++){
+                const d = document.createElement('div');
+                d.className = 'dot';
+                if(i===0) d.classList.add('active');
+                d.onclick = ()=> go(i);
+                dotsBox.appendChild(d);
+                }
+                const dots = document.querySelectorAll('.dot');
+
+                function go(n){
+                index = n;
+                wrap.style.transform = `translateX(-${index * 100 / imgNum}%)`;
+                dots.forEach(d=>d.classList.remove('active'));
+                dots[index].classList.add('active');
+                }
+                function next(){
+                index = (index +1) % imgNum;
+                go(index);
+                }
+                function prev(){
+                index = (index -1 + imgNum) % imgNum;
+                go(index);
+                }
+                function autoPlay(){
+                timer = setInterval(next, 3000);
+                }
+                autoPlay();
+                document.querySelector('.slider').onmouseenter = ()=> clearInterval(timer);
+                document.querySelector('.slider').onmouseleave = ()=> autoPlay();
+            </script>
+
+            <main style="text-align: center;">
+
+                <form action="#" method="get">
+                    <input type="text" name="search" placeholder="请输入搜索内容">
+                    <button type="submit">搜索</button>
+                </form>
+
+                <div>
+                    <nav aria-label="主导航">
+                        <a href="index.html">首页</a>
+                        <a href="nanshi.html">南狮</a> 
+                        <a href="beishi.html">北狮</a>
+                    </nav>
+                </div>
+                <div style="background-color: aliceblue; width: 100%; display: flex; gap: 10px;">
+                    <div id="content">
+                        <br>
+                        <p>
+                            <h1>南狮</h1>
+                                南狮运动是利用人体多种姿态和狮头、狮尾双人配合，在行进动态和静态造型变化中将力度、
+                            幅度、速度、耐力等糅于南狮技巧中，完成各种高难度动作，或动或静，组成优美形象的狮
+                            雕塑，表现狮子的勇猛剽悍、顽皮活泼等习性 [29]。套路编排要求内容丰富，构思巧妙，
+                            结构新颖，风格别致。南狮技巧难度、创新动作是借助器械的设计来演绎，表达山、岭、岩
+                            、谷、溪、涧、水、桥、洞等意境，展现狮子喜、怒、醉、睡、醒、动、静、惊、疑、怕、
+                            寻、探、望、戏和翻、滚、卧、闪、腾、扑、跃、戏、跳等传统南狮的形式；动作与鼓乐伴
+                            奏和谐一致；整个套路既要有观赏价值，又要有锻炼身体、增强体质的作用 [29]。
+                            传统南狮是一项综合性的人体运动。狮头、狮尾两人充分运用人体多种姿态，在或动或静中将
+                            力度、形神及传统舞狮艺术等揉合于南狮中，逼真地演绎出各种栩栩如生的姿态，表现狮子雄
+                            壮威武、豪放粗犷、顽皮活泼、谨慎多疑等习性 [32]。传统南狮套路编排要求：传统南狮，
+                            首重采青，青、阵（主题）的种类繁多，内容丰富，要求以每个不同套路的不同内容主题，按
+                            传统舞法（基本规律、逻辑、程序）进行，借助简易器材，摆设抽象性的山、岭、岩、谷、溪
+                            、涧、水、桥、洞、井、塔、车、羊、鱼、虾、蟹、龟、蛇、蝎、蜂、蜘蛛、蜈蚣、鸟、雀等
+                            景和物，演绎和表现狮子喜、怒、醉、睡、醒、动、静、惊、疑、怕、寻、见、探、望、戏和
+                            翻、滚、卧、闪、腾、扑、跃、跳、起、伏、坐、蹲、咬、舔等形神姿态。合理地展现狮子擦
+                            脚、搔痒、洗面、挖耳、伸腰、出洞、入洞、出林、追蜂、扑蝶、望月、惊天、照水、戏水、
+                            饮水、抹嘴、弄须、刷牙、擦眼、咬虱等传统的狮性形式，鼓点要圆活，轻、重、快、慢有序，
+                            配合准确，动作与传统的鼓乐伴奏和谐一致，使整个套路既要有观赏价值，又要有锻炼身体、
+                            增强体质和继承传统特色的作用.
+                            <br><br>
+                        </p>
+                    </div>
+                </div>
+            </main>
+        </body>
+</html>

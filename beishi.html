@@ -1,0 +1,93 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+    <head>
+        <meta charset="UTF-8">
+        <title>非遗舞狮</title>
+        <link href="css/wushi.css" rel="stylesheet" type="text/css">
+    </head>
+        <body>
+            <div class="slider">
+                <div class="slider-wrap" id="wrap">
+                    <img src="img\image1.png" alt="图1">
+                    <img src="img\fengmian2.jpg" alt="图2">
+                    <img src="img\fengmian3.jpg" alt="图3">
+                </div>
+                <button class="slider-btn prev" onclick="prev()">←</button>
+                <button class="slider-btn next" onclick="next()">→</button>
+                <div class="dot-box" id="dots"></div>
+            </div>
+
+            <script>
+                const wrap = document.getElementById('wrap');
+                const dotsBox = document.getElementById('dots');
+                let index = 0;
+                const imgNum = 3;
+                let timer;
+
+                for(let i=0;i<imgNum;i++){
+                const d = document.createElement('div');
+                d.className = 'dot';
+                if(i===0) d.classList.add('active');
+                d.onclick = ()=> go(i);
+                dotsBox.appendChild(d);
+                }
+                const dots = document.querySelectorAll('.dot');
+
+                function go(n){
+                index = n;
+                wrap.style.transform = `translateX(-${index * 100 / imgNum}%)`;
+                dots.forEach(d=>d.classList.remove('active'));
+                dots[index].classList.add('active');
+                }
+                function next(){
+                index = (index +1) % imgNum;
+                go(index);
+                }
+                function prev(){
+                index = (index -1 + imgNum) % imgNum;
+                go(index);
+                }
+                function autoPlay(){
+                timer = setInterval(next, 3000);
+                }
+                autoPlay();
+                document.querySelector('.slider').onmouseenter = ()=> clearInterval(timer);
+                document.querySelector('.slider').onmouseleave = ()=> autoPlay();
+            </script>
+
+            <main style="text-align: center;">
+
+                <form action="#" method="get">
+                    <input type="text" name="search" placeholder="请输入搜索内容">
+                    <button type="submit">搜索</button>
+                </form>
+
+                <div>
+                    <nav aria-label="主导航">
+                        <a href="index.html">首页</a>
+                        <a href="nanshi.html">南狮</a> 
+                        <a href="beishi.html">北狮</a>
+                    </nav>
+                </div>
+                <div style="background-color: aliceblue; width: 100%; display: flex; gap: 10px;">
+                    <div id="content">
+                        <br>
+                        <p>
+                            <h1>北狮</h1>
+                            北狮运动是利用人体的各种动作，通过两人配合，表现狮子各种形态的一种体育活动。在北狮套路演练的
+                            过程中，通过完成各种高难度动作，利用狮子的形神表现以及和引狮员的配合，组成各种优美的狮子造型
+                            ，表现出狮子的勇猛剽悍、顽皮活泼等习性。套路编排要求双狮演练的内容丰富，构思巧妙，结构
+                            新颖，风格别致。北狮技巧难度、创新动作要借助器材的设计来演绎，表达出山、水、桥、洞等意境，
+                            通过狮子的急、怕、惊、美等神态动作以及高举、滚翻等形态动作来表现出整套的主题与故事情节，动作
+                            与音乐、鼓乐伴奏要和谐一致，整个套路的编排要体现出双狮与引狮员的配合紧密协调，不得出现单狮停
+                            顿休息、情节脱离主题等现象，既要有观赏价值，同时又要有锻炼身体、增强体质的作用。规定套路
+                            规定套路是根据舞狮技术发展的方向，所选定的具有代表性的舞狮基础动作和技巧动作，经过精心编排的
+                            套路；其动作规格、顺序、方向、行动路线均不得改变，比赛时使用大会提供的公用器材（南狮使用公用
+                            桩阵，北狮使用公用方桌），参加规定套路比赛的队员与自选套路一致，不得替换传统项目
+                            <br><br>
+                        </p>
+                    </div>
+                </div>
+            </main>
+        </body>
+</html>
